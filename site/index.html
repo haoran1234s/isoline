@@ -78,5 +78,20 @@
       <div id="stations"></div>
     </main>
 
+    <!-- Cloudflare Web Analytics（跳过 localhost / file 预览，避免本地调试污染线上 UV） -->
+    <script>
+      if (
+        location.protocol.startsWith('http') &&
+        location.hostname !== 'localhost' &&
+        location.hostname !== '127.0.0.1' &&
+        location.hostname !== '[::1]'
+      ) {
+        const cfBeacon = document.createElement('script');
+        cfBeacon.defer = true;
+        cfBeacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        cfBeacon.setAttribute('data-cf-beacon', '{"token": "af971f9c5a3c4d9d88778a161a799e21"}');
+        document.body.appendChild(cfBeacon);
+      }
+    </script>
   </body>
 </html>
